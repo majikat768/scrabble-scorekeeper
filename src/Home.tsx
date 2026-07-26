@@ -73,7 +73,7 @@ function NewGame(props:NewGameProps) {
 
   return (
     <>
-      <h2>New Game</h2>
+      <h2>Create New Game:</h2>
     <div className="new-game">
         <h3>Players: {players.length}</h3>
         {players.map((p) => {

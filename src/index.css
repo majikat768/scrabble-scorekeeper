@@ -114,14 +114,15 @@ code {
   align-items: center;
   justify-content: center;
 
-  width:32px;
-  height:32px;
+  width: 32px;
+  height: 32px;
 
   border: 1px solid #ccc;
   border-radius: 8px;
   background-color: transparent;
-  cursor:pointer;
+  cursor: pointer;
 }
+
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -141,74 +142,122 @@ code {
   border: 1px solid #eee;
   border-radius: 8px;
   padding: 8px;
-  min-width:60vw;
+  min-width: 30vw;
   max-width: 90vw;
-  min-height:20vh;
+  min-height: 20vh;
   max-height: 90vh;
   overflow-y: auto;
-  display:flex;
+  display: flex;
   position: absolute;
   flex-direction: column;
   top: 10%;
 }
 
 .modal-actions {
-  margin-top:auto;
+  margin-top: auto;
 }
 
 .new-game {
-  display:flex;
+  display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  padding:4px;
-  padding-bottom:16px;
-  background:rgba(200,200,200,0.1);
-  margin-bottom:16px;
+  padding: 4px;
+  padding-bottom: 16px;
+  background: rgba(200, 200, 200, 0.1);
+  margin-bottom: 16px;
 
   .row {
-    display:flex;
+    display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
     margin: 12px 4px;
-    gap:16px;
+    gap: 16px;
   }
+
   .new-game-actions {
     display: flex;
     flex-direction: row;
-    gap:4px;
+    gap: 4px;
     justify-content: space-evenly;
     align-items: center;
-  }
-  .players-counter {
-    display: flex;
-    flex-direction: row;
-    flex:1;
-    gap:16px;
-    align-items:center;
-    justify-content: space-evenly;
   }
 }
 
 .game {
   display: flex;
-  flex:1;
+  flex: 1;
   flex-direction: column;
-  width:100%;
+  width: 100%;
   position: relative;
 
-  .player {
+  .player-section {
     display: flex;
-    border:2px outset #ccc;
-    padding: 24px 12px;
-    margin: 8px 0;
-    font-size: 1.4rem;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    .player-button-icon {
-      position: absolute;
-      right:8px;
+    flex-direction: column;
+      margin: 8px 0;
+
+    .player-button {
+      background:rgba(0,120,250,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items:start;
+      border: 1px solid #999;
+      padding: 12px;
+      font-size: 1.4rem;
+      justify-content: space-between;
+      position: relative;
+      gap:12px;
+
+      .player-button-icon {
+        position: absolute;
+        right: 8px;
+        top:50%;
+        transform:translateY(-50%);
+      border: 1px outset #ccc;
+      }
+          .edit-icon {
+            cursor: pointer;
+          }
     }
+      .player-data {
+        background:rgba(250,20,220,0.1);
+        display: grid;
+        grid-template-rows: 0fr;
+        border:1px solid #ccc;
+        margin:0 1px;
+        overflow-y: auto; 
+        transition: grid-template-rows 400ms ease-in-out;
+
+        &.open {
+          grid-template-rows: 1fr;
+        }
+        > * {
+          overflow: hidden; 
+          padding: 12px 0;
+        }
+        .player-data-content {
+          overflow: hidden;
+          padding:0;
+          margin: 12px 0;
+
+        .header {
+          background:rgba(220,220,220,0.2);
+          display: flex;
+          padding: 8px;
+          justify-content: flex-end;
+          gap:12px;
+        }
+        .words-list {
+          display:grid;
+          grid-template-rows: 1fr;
+          .word-row {
+            display: grid; 
+            grid-template-columns: 1fr 1fr;
+          }
+          margin: 12px 0;
+        }
+
+        }
+      }
   }
 }

@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router";
 import Home from "./Home";
-import Game from "./Game";
+import Game from "./Game/Game";
 
 function App() {
   return (
