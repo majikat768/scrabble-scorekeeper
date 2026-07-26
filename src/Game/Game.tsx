@@ -1,7 +1,10 @@
 import { useParams } from "react-router";
 import {
   LOCAL_STORAGE_KEY,
+  updateCachedGame,
   type GameType,
+  type PlayedWordType,
+  type PlayerType,
 } from "../types";
 import { useState } from "react";
 import Player from "./Player";
@@ -13,6 +16,47 @@ export default function Game() {
     return games.find((g: GameType) => g.id === id);
   });
   const [currentPlayer, setCurrentPlayer] = useState<string | null>(null);
+  if (!game) {
+    return <div>game not found</div>;
+  }
+
+  const handlePlayWord = (playerId: string, newWord: PlayedWordType) => {
+    const player = players.find((p) => p.id === playerId);
+    if (!player) return;
+
+    setGame((prev) => {
+      if (!prev) return prev;
+      const updated: GameType = {
+        ...prev,
+        players: prev.players.map((player) =>
+          player.id === playerId
+            ? {
+                ...player,
+                words: [...player.words, newWord],
+                score: player.score + newWord.score,
+              }
+            : player,
+        ),
+      };
+      updateCachedGame(updated);
+      return updated;
+    });
+
+    const updatedPlayer = {
+      ...player,
+      words: [...player.words, newWord],
+      score: player.score + newWord.score,
+    };
+
+    setGame((prev) => {
+      return {
+        ...prev,
+        players: prev.players.map((p) =>
+          p.id === playerId ? updatedPlayer : p,
+        ),
+      };
+    });
+  };
 
   const handleSetCurrentPlayer = (id: string) => {
     setCurrentPlayer((prev) => {
@@ -43,13 +87,29 @@ export default function Game() {
         ),
       };
 
-      const games = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? "[]");
-      localStorage.setItem(
-        LOCAL_STORAGE_KEY,
-        JSON.stringify(
-          games.map((g: GameType) => (g.id === game.id ? updated : g)),
+      updateCachedGame(updated);
+      return updated;
+    });
+  };
+
+  const handleDeleteWord = (playerId: string, word: PlayedWordType) => {
+    const player = players.find((p) => p.id === playerId);
+    if (!player) return;
+    const updatedPlayer = {
+      ...player,
+      words: player.words.filter((w) => w.id !== word.id
+      ),
+      score: player.score - word.score,
+    };
+    setGame((prev) => {
+      if (!prev) return prev;
+      const updated: GameType = {
+        ...prev,
+        players: prev.players.map((p: PlayerType) =>
+          p.id === playerId ? updatedPlayer : p,
         ),
-      );
+      };
+      updateCachedGame(updated);
       return updated;
     });
   };
@@ -59,13 +119,14 @@ export default function Game() {
       {players.map((p) => (
         <Player
           playerData={p}
+          handlePlayWord={handlePlayWord}
           isPlaying={p.id === currentPlayer}
           handleEditPlayerName={handleEditPlayerName}
           handleSetCurrentPlayer={handleSetCurrentPlayer}
+          handleEditWord={(id, word) => handleDeleteWord(id,word)}
           key={p.id}
         />
       ))}
     </div>
   );
 }
-

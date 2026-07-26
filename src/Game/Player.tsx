@@ -1,9 +1,9 @@
 import { useState } from "react";
 import {
+  type PlayedWordType,
   type PlayerType,
-  type WordType,
 } from "../types";
-import { ChevronDown, ChevronUp, PencilIcon } from "lucide-react";
+import { ChevronDown, ChevronUp, PencilIcon, Trash2Icon } from "lucide-react";
 import NewWord from "./NewWord";
 
 type PlayerProps = {
@@ -11,6 +11,8 @@ type PlayerProps = {
   isPlaying: boolean;
   handleEditPlayerName: (id: string) => void;
   handleSetCurrentPlayer: (id: string) => void;
+  handlePlayWord: (id:string, word:PlayedWordType) => void;
+  handleEditWord: (id:string, word:PlayedWordType) => void;
 };
 
 export default function Player(props: PlayerProps) {
@@ -45,21 +47,25 @@ export default function Player(props: PlayerProps) {
       </div>
       <div className={`player-data ${isPlaying ? "open" : "closed"}`}>
         <div className="player-data-content">
+          <button onClick={()=>{setPlayingWord(true)}}>Play New Word</button>
           <div className="words-list">
             <div className="word-row">
               <b>Word:</b>
               <b>Score:</b>
+              {/* <b>Edit:</b> */}
+              <b>Delete:</b>
             </div>
-            {words.map((w: WordType, i: number) => (
-              <section className="word-row" key={`${w.word}-${w.score}-${i}`}>
-                <div>{w.word}</div>
+            {words.map((w: PlayedWordType, i: number) => (
+              <section className="word-row" key={`${w.letters.map(l => l.letter)}-${w.score}-${i}`}>
+                <div>{w.letters.map(l => l.letter).join("")}</div>
                 <div>{w.score}</div>
+                <div><Trash2Icon onClick={() => props.handleEditWord(id,w)}/></div>
+                {/* <div><PencilIcon onClick={()=>{}}/></div> */}
               </section>
             ))}
           </div>
-          <button onClick={()=>{setPlayingWord(true); console.log(playingWord)}}>Play New Word</button>
           {playingWord && (
-            <NewWord onClose={()=>setPlayingWord(false)}/>
+            <NewWord onClose={()=>setPlayingWord(false)} onConfirm={(word:PlayedWordType) => { props.handlePlayWord(id, word); setPlayingWord(false);}}/>
           )}
         </div>
       </div>

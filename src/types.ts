@@ -1,13 +1,8 @@
-export type WordType = {
-  word: string;
-  score: number;
-};
-
 export type PlayerType = {
   name: string;
   id: string;
   score: number;
-  words: WordType[];
+  words: PlayedWordType[];
 };
 
 export type GameType = {
@@ -18,13 +13,22 @@ export type GameType = {
 
 export const LOCAL_STORAGE_KEY = "matk-scrabble-games";
 
-type LetterType = keyof typeof letterScores;
+export type LetterType = keyof typeof letterScores;
 
 export type TileType = {
-  letter:LetterType;
-  score:number;
-  multiplier:1|2|3;
-}
+  letter: LetterType;
+  score: number;
+  multiplier: 1 | 2 | 3;
+  isBlank: boolean;
+};
+
+export type PlayedWordType = {
+  id:string;
+  letters: TileType[];
+  multiplier: 1 | 2 | 3;
+  plusFifty: boolean;
+  score: number;
+};
 
 export const getLetterScore = (l: LetterType) => letterScores[l];
 
@@ -55,4 +59,20 @@ const letterScores = {
   X: 8,
   Y: 4,
   Z: 10,
+};
+
+export const updateCachedGame = (updated: GameType) => {
+  const games:GameType[] = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? "[]");
+  const index = games.findIndex(g => g.id === updated.id);
+  if(index < 0) {
+    games.push(updated);
+  } else {
+    games[index] = updated
+  }
+  localStorage.setItem(
+    LOCAL_STORAGE_KEY,
+    JSON.stringify(
+      games,
+    ),
+  );
 };
