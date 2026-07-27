@@ -161,6 +161,7 @@ code {
 .games-list {
   display:flex;
   flex-direction: column;
+  flex:1;
   gap:12px;
   width:100%;
   .game-button {
@@ -372,5 +373,14 @@ code {
     }
 
 
+  }
+}
+
+.main-footer {
+  padding:1rem;
+  border-top:1px solid #ccc;
+  .to-do {
+    font-size: 0.8rem;
+    text-align: start;
   }
 }

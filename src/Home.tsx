@@ -9,8 +9,7 @@ export default function Home() {
   const navigate = useNavigate();
 
   const [showNewGameModal, setShowNewGameModal] = useState<boolean>(false);
-  const games = 
-    JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? "[]");
+  const games = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? "[]");
 
   const handleStartGame = (players: PlayerType[]) => {
     const game: GameType = {
@@ -27,20 +26,38 @@ export default function Home() {
 
   return (
     <>
-      <button onClick={() => setShowNewGameModal(true)}>
-        New Game
-      </button>
-      <div className="games-list">{
-        games.map((g:GameType) => (
-          <div className='game-button' key={g.id} onClick={()=>navigate(`/game/${g.id}`)}>
-            <div className='players-names'>
-            <div className='date'><b>{new Date(g.createdAt).toLocaleDateString()}</b></div>
-              {g.players.map((p:PlayerType) => <div style={{display:'flex'}}>{p.name}</div>)}
+      <button onClick={() => setShowNewGameModal(true)}>New Game</button>
+      <div className="games-list">
+        {games.map((g: GameType) => (
+          <div
+            className="game-button"
+            key={g.id}
+            onClick={() => navigate(`/game/${g.id}`)}
+          >
+            <div className="players-names">
+              <div className="date">
+                <b>{new Date(g.createdAt).toLocaleDateString()}</b>
+              </div>
+              {g.players.map((p: PlayerType) => (
+                <div style={{ display: "flex" }}>{p.name}</div>
+              ))}
             </div>
-            <ChevronRight className={'game-button-icon'}/>
+            <ChevronRight className={"game-button-icon"} />
           </div>
-        ))
-        }</div>
+        ))}
+      </div>
+      <div className="main-footer">
+        <a href="https://scrabble.merriam.com/" target="_blank">
+          Dictionary
+        </a>
+        <div className="to-do">
+          <ul>TODO:
+            <li>allow delete games + clear cache</li>
+            <li>editing words</li>
+            <li>game over condition</li>
+          </ul>
+        </div>
+      </div>
       {showNewGameModal && (
         <Modal
           onClose={() => {
