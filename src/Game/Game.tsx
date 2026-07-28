@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import {
   LOCAL_STORAGE_KEY,
   updateCachedGame,
@@ -11,6 +11,7 @@ import Player from "./Player";
 
 export default function Game() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [game, setGame] = useState<GameType>(() => {
     const games = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? "[]");
     return games.find((g: GameType) => g.id === id);
@@ -93,6 +94,8 @@ export default function Game() {
   };
 
   const handleDeleteWord = (playerId: string, word: PlayedWordType) => {
+    const confirmation = window.confirm(`Are you sure you want to delete ${word.letters.map(l => l.letter).join('')}?`);
+    if(!confirmation) return;
     const player = players.find((p) => p.id === playerId);
     if (!player) return;
     const updatedPlayer = {
@@ -114,7 +117,16 @@ export default function Game() {
     });
   };
 
+  const handleDeleteGame = () => {
+    const confirmation = window.confirm("are you sure you want to delete this game?");
+    if(!confirmation) return;
+    const games:GameType[] = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? "[]");
+    localStorage.setItem(LOCAL_STORAGE_KEY,JSON.stringify(games.filter(g => g.id !== id)));
+    navigate('/');
+  }
+
   return (
+    <>
     <div className="game">
       {players.map((p) => (
         <Player
@@ -128,5 +140,10 @@ export default function Game() {
         />
       ))}
     </div>
+    <div className='game-footer'>
+      <button onClick={()=>handleDeleteGame()}>Delete Game</button>
+      <button onClick={()=>navigate('/')}>Home</button>
+    </div>
+</>
   );
 }

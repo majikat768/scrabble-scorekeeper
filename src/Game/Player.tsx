@@ -46,6 +46,7 @@ export default function Player(props: PlayerProps) {
         </button>
       </div>
       <div className={`player-data ${isPlaying ? "open" : "closed"}`}>
+        <div>
         <div className="player-data-content">
           <button onClick={()=>{setPlayingWord(true)}}>Play New Word</button>
           <div className="words-list">
@@ -67,6 +68,7 @@ export default function Player(props: PlayerProps) {
           {playingWord && (
             <NewWord onClose={()=>setPlayingWord(false)} onConfirm={(word:PlayedWordType) => { props.handlePlayWord(id, word); setPlayingWord(false);}}/>
           )}
+        </div>
         </div>
       </div>
     </div>

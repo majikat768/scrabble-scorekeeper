@@ -49,6 +49,17 @@ body {
 button {
   flex: 0;
   white-space: nowrap;
+  width: fit-content;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  background: var(--accent-bg);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+
+  &:active:enabled {
+    background-color: var(--accent);
+    color: #000;
+  }
 }
 
 h1,
@@ -159,12 +170,15 @@ code {
 }
 
 .games-list {
-  display:flex;
+  padding-top: 16px;
+  display: flex;
   flex-direction: column;
-  flex:1;
-  gap:12px;
-  width:100%;
-  .game-button {
+  flex: 1;
+  gap: 12px;
+  width: 100%;
+
+  .game-section {
+    .game-button {
       background: rgba(0, 120, 250, 0.1);
       display: flex;
       flex-direction: row;
@@ -175,18 +189,21 @@ code {
       justify-content: space-between;
       position: relative;
       gap: 12px;
-      cursor:pointer;
+      cursor: pointer;
+
       .players-names {
         display: flex;
         flex-direction: column;
       }
+
       .game-button-icon {
         position: absolute;
         right: 8px;
         top: 50%;
         transform: translateY(-50%);
-        border: 1px outset #ccc;
+        /* border: 1px outset #ccc; */
       }
+    }
   }
 }
 
@@ -269,13 +286,13 @@ code {
 
       >* {
         overflow: hidden;
-        padding: 12px 0;
+        min-height: 0;
       }
 
       .player-data-content {
         overflow: hidden;
-        padding: 0;
         margin: 12px 0;
+        padding: 0;
 
         .header {
           background: rgba(220, 220, 220, 0.2);
@@ -293,12 +310,14 @@ code {
           .word-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            padding:8px 0;
+            padding: 8px 0;
+
             &:nth-child(2n+1) {
-              background: rgba(220,220,220,0.1);
+              background: rgba(220, 220, 220, 0.1);
             }
+
             div {
-              align-content:center;
+              align-content: center;
             }
           }
         }
@@ -307,6 +326,12 @@ code {
     }
   }
 }
+  .game-footer {
+    display: flex;
+    flex-direction: column;
+    gap:8px;
+    align-items: center;
+  }
 
 .word-entry {
   display: flex;
@@ -377,8 +402,9 @@ code {
 }
 
 .main-footer {
-  padding:1rem;
-  border-top:1px solid #ccc;
+  padding: 1rem;
+  border-top: 1px solid #ccc;
+
   .to-do {
     font-size: 0.8rem;
     text-align: start;

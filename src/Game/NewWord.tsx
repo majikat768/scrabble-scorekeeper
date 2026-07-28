@@ -137,12 +137,14 @@ export default function NewWord(props: NewWordProps) {
               />
             ))}
           </div>
+          <div className="modal-actions">
           <button
             onClick={() => props.onConfirm({...word,score:getWordScore(word)})}
             className="confirm-button"
           >
             Confirm
           </button>
+</div>
         </div>
       </Modal>
     </>
